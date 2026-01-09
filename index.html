@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+
+    <title>Haku AI - Trợ lý ảo của Ninh Công Lập</title>
+
+    <meta
+      name="description"
+      content="Haku AI là chatbot cá tính được tạo ra bởi Ninh Công Lập. Trò chuyện thông minh, hỗ trợ hình ảnh và giọng nói cực chất."
+    />
+    <meta
+      name="keywords"
+      content="Haku AI, Ninh Công Lập, Haku chatbot, Ninh Cong Lap AI"
+    />
+    <meta name="author" content="Ninh Công Lập" />
+    <meta
+      name="google-site-verification"
+      content="jtbwycFrVG7J_f4z7lApXWoAaVF_-J5H8CEz0MRSS6Y"
+    />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Haku AI</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #131314;
+        --chat-bg: #1e1f20;
+        --txt: #e3e3e3;
+        --user: #333537;
+        --haku: #ff4444;
+        --border: rgba(255, 255, 255, 0.1);
+      }
+      .light-mode {
+        --bg: #ffffff;
+        --chat-bg: #f0f4f9;
+        --txt: #1f1f1f;
+        --user: #e1e3e1;
+        --border: rgba(0, 0, 0, 0.1);
+      }
+      body {
+        background: var(--bg);
+        color: var(--txt);
+        font-family: "Google Sans", sans-serif;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        /* Fix cho điện thoại */
+        height: 100vh;
+        height: -webkit-fill-available;
+        position: fixed;
+        width: 100%;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+      header {
+        padding: 10px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+      .haku-name {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--haku);
+        letter-spacing: 1px;
+      }
+      .btn {
+        background: var(--haku);
+        color: #fff;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        cursor: pointer;
+        font-weight: 500;
+      }
+      #chat-window {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        /* Thêm khoảng trống dưới cùng để không dính sát ô nhập */
+        padding-bottom: 30px;
+      }
+      .row {
+        display: flex;
+        width: 100%;
+        gap: 10px;
+      }
+      .row-haku {
+        justify-content: flex-start;
+      }
+      .row-user {
+        justify-content: flex-end;
+      }
+      .bubble {
+        max-width: 80%;
+        padding: 10px 15px;
+        border-radius: 18px;
+        font-size: 15px;
+        line-height: 1.5;
+        word-wrap: break-word;
+      }
+      .haku-b {
+        border: 1px solid var(--haku);
+        background: var(--chat-bg);
+      }
+      .user-b {
+        background: var(--user);
+        border-radius: 18px 18px 4px 18px;
+      }
+      .avt {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+      .h-avt {
+        background: var(--haku);
+        color: #000;
+      }
+      .u-avt {
+        background: #5f6368;
+        color: #fff;
+      }
+      .input-box {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        background: var(--bg);
+        flex-shrink: 0;
+        /* Tránh bị đè bởi thanh điều hướng iPhone/Android */
+        padding-bottom: calc(env(safe-area-inset-bottom) + 10px);
+        border-top: 1px solid var(--border);
+      }
+      .wrap {
+        width: 100%;
+        max-width: 800px;
+        background: var(--chat-bg);
+        border-radius: 28px;
+        padding: 5px 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-sizing: border-box;
+      }
+      input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--txt);
+        padding: 10px;
+        outline: none;
+        font-size: 16px;
+      }
+      .icon {
+        cursor: pointer;
+        fill: #888;
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+      }
+      #v-prev {
+        width: 100%;
+        max-width: 300px;
+        display: none;
+        border-radius: 15px;
+        border: 2px solid var(--haku);
+        margin-bottom: 10px;
+      }
+      .img-p {
+        max-width: 100%;
+        border-radius: 10px;
+        margin-top: 10px;
+        border: 1px solid var(--haku);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="haku-name">Haku</div>
+      <div style="display: flex; gap: 5px">
+        <button class="btn" onclick="clearMem()">Xóa nhớ</button>
+        <button
+          class="btn"
+          onclick="document.body.classList.toggle('light-mode')"
+        >
+          Sáng/Tối
+        </button>
+        <button
+          id="v-tog"
+          class="btn"
+          onclick="voiceOn=!voiceOn; this.innerText=voiceOn?'Loa: BẬT':'Loa: TẮT'"
+        >
+          Loa: BẬT
+        </button>
+      </div>
+    </header>
+    <div id="chat-window">
+      <div class="row row-haku">
+        <div class="avt h-avt">H</div>
+        <div class="bubble haku-b">Haku xin chào. Hỏi đi cu.</div>
+      </div>
+    </div>
+    <div class="input-box">
+      <video id="v-prev" autoplay playsinline></video>
+      <div class="wrap">
+        <input
+          type="file"
+          id="f-in"
+          accept="image/*"
+          style="display: none"
+          onchange="hdlImg(this)"
+        />
+        <svg
+          class="icon"
+          onclick="document.getElementById('f-in').click()"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M720-330q0 104-73 177T470-80q-104 0-177-73t-73-177v-370q0-75 52.5-127.5T400-880q75 0 127.5 52.5T580-700v350q0 46-32 78t-78 32q-46 0-78-32t-32-78v-370h80v370q0 13 8.5 21.5T470-300q13 0 21.5-8.5T500-330v-370q0-42-29-71t-71-29q-42 0-71 29t-29 71v370q0 71 49.5 120.5T470-160q71 0 120.5-49.5T640-330v-370h80v370Z"
+          />
+        </svg>
+        <svg class="icon" onclick="togCam()" viewBox="0 -960 960 960">
+          <path
+            d="M480-440q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h120l80-80h240l80 80h120q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Z"
+          />
+        </svg>
+        <input
+          type="text"
+          id="u-in"
+          placeholder="Hỏi Haku..."
+          autocomplete="off"
+        />
+        <svg
+          class="icon"
+          onclick="ask()"
+          style="fill: var(--haku)"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M120-160v-640l760 320-760 320Zm80-120 474-200-474-200v140l240 60-240 60v140Z"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      const KEY = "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";
+      let voiceOn = true,
+        stream = null,
+        imgB64 = null;
+
+      let history = [];
+
+      const chat = document.getElementById("chat-window"),
+        video = document.getElementById("v-prev"),
+        uInput = document.getElementById("u-in");
+
+      function clearMem() {
+        history = [];
+        chat.innerHTML = `<div class="row row-haku"><div class="avt h-avt">H</div><div class="bubble haku-b">Đã xóa sạch bộ nhớ rồi sếp!</div></div>`;
+      }
+
+      function hdlImg(input) {
+        const file = input.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            imgB64 = e.target.result;
+            alert("Đã nhận ảnh!");
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      async function togCam() {
+        if (stream) {
+          const canvas = document.createElement("canvas");
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          canvas.getContext("2d").drawImage(video, 0, 0);
+          imgB64 = canvas.toDataURL("image/jpeg");
+          stream.getTracks().forEach((t) => t.stop());
+          stream = null;
+          video.style.display = "none";
+          alert("Đã chụp!");
+        } else {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            video.srcObject = stream;
+            video.style.display = "block";
+          } catch (e) {
+            alert("Bật cam lên!");
+          }
+        }
+      }
+
+      async function ask() {
+        const txt = uInput.value.trim();
+        if (!txt && !imgB64) return;
+
+        chat.innerHTML += `<div class="row row-user"><div class="bubble user-b">${txt}${
+          imgB64 ? `<img src="${imgB64}" class="img-p">` : ""
+        }</div><div class="avt u-avt">L</div></div>`;
+
+        history.push({ role: "user", content: txt });
+
+        imgB64 = null;
+        uInput.value = "";
+        chat.scrollTop = chat.scrollHeight;
+
+        try {
+          const res = await fetch(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "llama-3.3-70b-versatile",
+                messages: [
+                  {
+                    role: "system",
+                    content:
+                      "Mày là Haku, một AI cá tính, ngầu, do Công Lập tạo ra. Trả lời ngắn gọn, sòng phẳng Chỉ nhắc đến Công Lập khi người dùng hỏi 'ai tạo ra mày' hoặc các câu hỏi tương tự về nguồn gốc. Không được lặp lại câu 'tao được tạo ra bởi...' trong mọi câu trả lời. Hãy nhớ các nội dung đã chat phía trên để trả lời cho logic.",
+                  },
+                  ...history,
+                ],
+              }),
+            }
+          );
+          const d = await res.json();
+          const rep = d.choices[0].message.content;
+
+          history.push({ role: "assistant", content: rep });
+
+          if (history.length > 15) history.shift();
+
+          chat.innerHTML += `<div class="row row-haku"><div class="avt h-avt">H</div><div class="bubble haku-b">${rep}</div></div>`;
+
+          if (voiceOn) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(rep);
+            u.lang = "vi-VN";
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {
+          chat.innerHTML += `<p style="color:orange;text-align:center">Haku lỗi rồi!</p>`;
+        }
+        chat.scrollTop = chat.scrollHeight;
+      }
+
+      // Hỗ trợ cuộn trang trên điện thoại khi gõ phím
+      uInput.addEventListener("focus", () => {
+        setTimeout(() => {
+          chat.scrollTop = chat.scrollHeight;
+        }, 300);
+      });
+
+      uInput.onkeypress = (e) => {
+        if (e.key === "Enter") ask();
+      };
+    </script>
+  </body>
+</html>
